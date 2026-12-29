@@ -12,7 +12,12 @@ gsap.registerPlugin(useGSAP);
 const PHONE = 5;
 
 /** One product: what it does on one side, and the real screen for each thing on the other. */
-const Showcase = ({ product: { id, url, color, stage }, flip }: { product: (typeof products)[number]; flip: boolean }) => {
+export const Showcase = ({ product: { id, url, color, stage }, flip, inside }: {
+  product: (typeof products)[number];
+  flip?: boolean;
+  /** Opened from a proposal: no way out to a platform that asks for an account. */
+  inside?: boolean;
+}) => {
   const [t] = useTranslation("global");
   const [open, setOpen] = useState(0);
   const before = useRef(0);
@@ -58,7 +63,7 @@ const Showcase = ({ product: { id, url, color, stage }, flip }: { product: (type
           ))}
         </div>
         <div className="order-3 -mt-2 lg:mt-5">
-          <a className="link text-lg" href={url} target="_blank" rel="noopener noreferrer">{t("products.visit", { name })}</a>
+          {!inside && <a className="link text-lg" href={url} target="_blank" rel="noopener noreferrer">{t("products.visit", { name })}</a>}
           {note && <p className="mt-2 text-soft">{note}</p>}
         </div>
       </div>

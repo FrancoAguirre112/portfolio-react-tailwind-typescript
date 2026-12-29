@@ -34,6 +34,13 @@ export default function Home() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.description"));
   }, [i18n.language, t]);
 
+  // A link to a section arrives before the page is drawn, so the browser finds nothing to jump to.
+  useEffect(() => {
+    document.fonts.ready.then(() => {
+      if (location.hash && !scrollY) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    });
+  }, []);
+
   const switchLanguage = () => {
     const next = i18n.language === "en" ? "es" : "en";
     i18n.changeLanguage(next);

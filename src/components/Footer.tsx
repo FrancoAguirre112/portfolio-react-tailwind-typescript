@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { folders, links } from "../data";
-import { MOTION } from "./motion";
+import { MOTION, onArrival } from "./motion";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 const NAME = ["FRANCO", "AGUIRRE"];
 
@@ -19,12 +18,8 @@ export default function Footer({ nav }: { nav: string[][] }) {
   const { contextSafe } = useGSAP(
     () => {
       gsap.matchMedia().add(MOTION, () => {
-        ScrollTrigger.create({
-          trigger: "[data-name]", start: "top 96%", once: true,
-          onEnter: () => {
-            gsap.from("[data-letter]", { yPercent: 105, duration: 0.6, ease: "back.out(1.5)", stagger: 0.03, clearProps: "transform" });
-          },
-        });
+        const name = root.current!.querySelector("[data-name]")!;
+        return onArrival(name, () => gsap.from(name.querySelectorAll("[data-letter]"), { yPercent: 105, autoAlpha: 0, duration: 0.6, ease: "back.out(1.5)", stagger: 0.03, clearProps: "transform,opacity,visibility" }));
       });
     },
     { scope: root }

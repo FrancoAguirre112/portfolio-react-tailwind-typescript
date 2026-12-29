@@ -1,13 +1,12 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { pose, questions } from "../data";
 import { Title } from "./Bits";
-import { MOTION } from "./motion";
+import { MOTION, onArrival } from "./motion";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 /** Six questions, six poses: opening one brings Franco in with the answer. */
 export default function Faq() {
@@ -42,15 +41,16 @@ export default function Faq() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION, () => {
-        if (root.current!.getBoundingClientRect().top < innerHeight) return;
-        ScrollTrigger.create({
-          trigger: "[data-list]", start: "top 82%", once: true,
-          onEnter: () => {
-            gsap.from("[data-question]", { x: -60, autoAlpha: 0, duration: 0.45, ease: "power3.out", stagger: 0.06, clearProps: "all" });
-            gsap.from("[data-arch]", { yPercent: 22, autoAlpha: 0, duration: 0.55, ease: "power3.out", clearProps: "all" });
-            gsap.from("[data-pose][data-on]", { yPercent: 60, duration: 0.5, delay: 0.2, ease: "power3.out", clearProps: "transform" });
-          },
-        });
+        const list = root.current!.querySelector("[data-list]")!;
+        const arch = root.current!.querySelector("[data-arch]")!;
+        const stops = [
+          onArrival(list, () => gsap.from(list.querySelectorAll("[data-question]"), { x: -60, autoAlpha: 0, duration: 0.45, ease: "power3.out", stagger: 0.06, clearProps: "all" })),
+          onArrival(arch, () => {
+            gsap.from(arch, { yPercent: 22, autoAlpha: 0, duration: 0.55, ease: "power3.out", clearProps: "all" });
+            gsap.from(arch.querySelector("[data-pose][data-on]"), { yPercent: 60, duration: 0.5, delay: 0.2, ease: "power3.out", clearProps: "transform" });
+          }),
+        ];
+        return () => stops.forEach((stop) => stop());
       });
     },
     { scope: root }

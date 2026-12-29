@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import * as emailjs from "@emailjs/browser";
 import { folders, links, NEEDS, STAGES, type Need, type Stage } from "../data";
+import { isEmail, sendMail } from "../mail";
 import { FolderShape, Window } from "./Bits";
-
-// EmailJS browser keys: public by design, the same ones the 2023 site used.
-const EMAILJS_PUBLIC_KEY = "jOdtogFBAAzKkhV3O";
-const EMAILJS_SERVICE_ID = "portfolio_contact_1";
-const EMAILJS_TEMPLATE_ID = "portfolio_message";
 
 const STEPS = ["need", "stage", "details", "person"] as const;
 const WHEN = ["soon", "months", "unsure"] as const;
@@ -65,7 +60,7 @@ export default function ContactForm({
   const send = async ({ name, email }: Fields) => {
     setState("idle");
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { name, email, message: letter() }, EMAILJS_PUBLIC_KEY);
+      await sendMail({ name, email, message: letter() });
       moved.current = true;
       setState("sent");
       onSent();
@@ -82,7 +77,7 @@ export default function ContactForm({
     "aria-invalid": !!errors[name],
     "aria-describedby": errors[name] ? `contact-${name}-error` : undefined,
     ...register(name, {
-      validate: (v) => name === "link" || (name === "email" ? /^\S+@\S+\.\S+$/.test(v.trim()) : !!v.trim()) || t(`contact.errors.${name}`),
+      validate: (v) => name === "link" || (name === "email" ? isEmail(v) : !!v.trim()) || t(`contact.errors.${name}`),
     }),
   });
   const problem = (name: keyof Fields) =>
@@ -198,7 +193,7 @@ export default function ContactForm({
         )}
 
         <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
-          {step > 1 && <button className="btn max-sm:w-full" disabled={isSubmitting}>{t(step === 2 ? "contact.next" : isSubmitting ? "contact.person.sending" : "contact.person.submit")}</button>}
+          {step > 1 && <button className="btn w-full sm:w-auto" disabled={isSubmitting}>{t(step === 2 ? "contact.next" : isSubmitting ? "contact.person.sending" : "contact.person.submit")}</button>}
           {back}
         </div>
         {state === "failed" && step === 3 && (

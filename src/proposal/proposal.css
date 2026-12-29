@@ -1,0 +1,39 @@
+/* Who does it: two halves of the same size whose pieces lock together, sharing their edges. */
+.who, .who-work { display: grid; gap: 1.5px; }
+.who > div, .who-work > span { box-shadow: 0 0 0 1.5px #15171f; }
+.who-work { grid-template-columns: 1fr 1fr; }
+@media (min-width: 1024px), print {
+  .who { grid-template: repeat(4, 1fr) / 1fr 1fr; aspect-ratio: 2 / 1; }
+  .who > .who-face { grid-area: 1 / 1 / 4; aspect-ratio: auto; }
+  .who > div:not(.who-face) { grid-column: 2; grid-row: var(--row); }
+  .who > .who-work { grid-column: var(--half); grid-row: var(--row); }
+}
+@media screen and (min-width: 1280px) { .who { aspect-ratio: 9 / 4; } }
+
+/* The same page on paper: A4, a full-bleed cover, and nothing that only works on a screen. */
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm;
+  @bottom-left { content: "Franco Aguirre · francoaguirre.com.ar"; font: 600 8.5pt Figtree, sans-serif; color: #50545f; }
+  @bottom-right { content: counter(page) " de " counter(pages); font: 600 8.5pt Figtree, sans-serif; color: #50545f; }
+}
+@page cover {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+@media print {
+  html { font-size: 11.3px; scroll-behavior: auto; }
+  body { background: #fff; }
+  *, ::before, ::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .cover { page: cover; break-after: page; height: 297mm; min-height: 0; }
+  .cover .wrap { padding-inline: 14mm; }
+  .display-lg { font-size: 34pt; }
+  .display-md { font-size: 24pt; }
+  .keep, li, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  /* Room for the accents: they rise above the line and would land on the page before. */
+  h2 { padding-top: 3mm; }
+}

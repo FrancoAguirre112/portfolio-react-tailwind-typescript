@@ -1,13 +1,12 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { brand, brands, sites } from "../data";
 import { Title } from "./Bits";
-import { MOTION } from "./motion";
+import { MOTION, onArrival } from "./motion";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 /** Every client on a tile of their own colour; the tiles drop into place like blocks. */
 export default function Brands() {
@@ -17,15 +16,12 @@ export default function Brands() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION, () => {
-        if (root.current!.getBoundingClientRect().top < innerHeight * 0.6) return;
-        ScrollTrigger.create({
-          trigger: "ul", start: "top 88%", once: true,
-          onEnter: () => {
-            gsap.from("[data-brand]", {
-              yPercent: -120, rotation: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 0.5, ease: "bounce.out",
-              stagger: { amount: 0.4, from: "random" }, clearProps: "all",
-            });
-          },
+        const wall = root.current!.querySelector("ul")!;
+        return onArrival(wall, () => {
+          gsap.from(wall.querySelectorAll("[data-brand]"), {
+            yPercent: -120, rotation: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 0.5, ease: "bounce.out",
+            stagger: { amount: 0.4, from: "random" }, clearProps: "all",
+          });
         });
       });
     },

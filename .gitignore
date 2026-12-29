@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Propuestas de clientes: nunca al repo, que es público
+/propuestas
+.env*
+.vercel

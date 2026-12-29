@@ -31,22 +31,39 @@ export const titleIn = (title: Element) => {
   return tl;
 };
 
+/**
+ * Plays an entrance when `box` comes into view. Until then `hide` waits out of sight (`data-wait`, in index.css):
+ * hiding it only as the animation starts makes it show, vanish and come back. Whatever is on screen at load stays put.
+ * It watches the element itself, so it also fires for the last thing on the page and after the page changes height.
+ */
+export const onArrival = (box: Element, play: () => void, hide: Iterable<Element> = [box]) => {
+  if (box.getBoundingClientRect().top < innerHeight) return () => undefined;
+  const waiting = [...hide];
+  const show = () => waiting.forEach((el) => el.removeAttribute("data-wait"));
+  waiting.forEach((el) => el.setAttribute("data-wait", ""));
+  const watch = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.intersectionRatio >= 0.5 || e.intersectionRect.height >= innerHeight * 0.14)) return;
+      watch.disconnect();
+      show();
+      play();
+    },
+    { threshold: Array.from({ length: 51 }, (_, i) => i / 50) }
+  );
+  watch.observe(box);
+  return () => { watch.disconnect(); show(); };
+};
+
 /** Headlines and groups below the opening arrive once, as they come into view. */
 export const useReveals = (scope: RefObject<HTMLElement>) =>
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION, () => {
-        gsap.utils.toArray<HTMLElement>("[data-title]", scope.current).forEach((title) => {
-          if (title.getBoundingClientRect().top < innerHeight) return;
-          ScrollTrigger.create({ trigger: title, start: "top 86%", once: true, onEnter: () => titleIn(title) });
-        });
-        gsap.utils.toArray<HTMLElement>("[data-rise]", scope.current).forEach((group) => {
-          if (group.getBoundingClientRect().top < innerHeight) return;
-          ScrollTrigger.create({
-            trigger: group, start: "top 90%", once: true,
-            onEnter: () => gsap.from(group.children, { y: 46, duration: 0.5, ease: "power3.out", stagger: 0.06, clearProps: "transform" }),
-          });
-        });
+        const titles = gsap.utils.toArray<HTMLElement>("[data-title]", scope.current).map((title) => onArrival(title, () => titleIn(title)));
+        const groups = gsap.utils.toArray<HTMLElement>("[data-rise]", scope.current).map((group) =>
+          onArrival(group, () => gsap.from(group.children, { y: 46, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.06, clearProps: "transform,opacity,visibility" }))
+        );
+        return () => [...titles, ...groups].forEach((stop) => stop());
       });
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     },
