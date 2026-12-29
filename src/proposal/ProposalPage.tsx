@@ -28,7 +28,7 @@ const Amount = ({ value, className = "" }: { value: number; className?: string }
 const price = ({ price: once, monthly }: { price?: number; monthly?: number }) => (
   <>
     {once !== undefined && <span className="block">{usd(once)}</span>}
-    {monthly !== undefined && <span className={`block ${once !== undefined ? "text-base font-semibold" : ""}`}>{once !== undefined && "+ "}{usd(monthly)} <span className="text-base font-semibold">por mes</span></span>}
+    {monthly !== undefined && <span className={`block ${once !== undefined ? "text-base font-semibold" : ""}`}>{once !== undefined && "+ "}{usd(monthly)} <span className="text-base font-semibold sm:block sm:leading-tight">por mes</span></span>}
   </>
 );
 
@@ -196,21 +196,21 @@ export default function ProposalPage({ proposal: p }: { proposal: Proposal }) {
         <section id="inversion" className="section keep bg-celeste print:bg-white print:pb-0 print:pt-6" aria-labelledby="inversion-titulo">
           <div className="wrap">
             <Title id="inversion-titulo" under="#91b2de">Inversión</Title>
-            <div className="mt-10 grid items-start gap-6 lg:grid-cols-[7fr_5fr] lg:gap-10 print:mt-6 print:grid-cols-1">
-              <div className="border-[1.5px] border-ink bg-white">
-                <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 p-5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:p-7 print:grid-cols-[auto_1fr_auto] print:p-4">
+            <div className="mt-10 grid gap-6 lg:grid-cols-2 print:mt-6 print:grid-cols-2 print:gap-4">
+              <div className="flex flex-col border-[1.5px] border-ink bg-white">
+                <div className="grid grow grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 p-5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:p-7 print:grid-cols-[auto_1fr_auto] print:gap-x-3 print:p-3">
                   <Tick on />
                   <div><h3 className="text-xl font-title leading-tight lg:text-2xl">{p.base.name}</h3><p className="mt-1 text-lg leading-snug text-soft">{p.base.text}</p></div>
                   <p className="col-start-2 text-2xl font-title sm:col-start-auto sm:text-right print:col-start-auto print:text-right">{price(p.base)}</p>
                 </div>
                 {!!p.options.length && (
-                  <fieldset>
-                    <legend className="w-full border-y-[1.5px] border-ink bg-ink px-5 py-2.5 font-semibold text-white sm:px-7 print:px-4">Opcionales, para sumar ahora o más adelante</legend>
+                  <fieldset className="flex grow-[3] flex-col">
+                    <legend className="w-full border-y-[1.5px] border-ink bg-ink px-5 py-2.5 font-semibold text-white sm:px-7 print:px-3">Opcionales, para sumar ahora o más adelante</legend>
                     {p.options.map((o) => (
-                      <label key={o.id} className={`grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 border-ink p-5 transition-colors duration-200 hover:bg-sky has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-blue sm:grid-cols-[auto_6rem_1fr_auto] sm:gap-x-6 sm:p-7 print:grid-cols-[auto_4rem_1fr_auto] print:p-4 [&+&]:border-t-[1.5px] ${has(o.id) ? "bg-sky" : ""}`}>
+                      <label key={o.id} className={`grid grow cursor-pointer grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 border-ink p-5 transition-colors duration-200 hover:bg-sky has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-blue sm:grid-cols-[auto_6rem_1fr_auto] sm:gap-x-6 sm:p-7 lg:grid-cols-[auto_1fr_auto] xl:grid-cols-[auto_5.5rem_1fr_auto] print:grid-cols-[auto_1fr_auto] print:gap-x-3 print:p-3 [&+&]:border-t-[1.5px] ${has(o.id) ? "bg-sky" : ""}`}>
                         <input type="checkbox" className="sr-only" checked={has(o.id)} onChange={() => setIds(has(o.id) ? ids.filter((i) => i !== o.id) : [...ids, o.id])} />
                         <Tick on={has(o.id)} />
-                        <Drawing id={o.drawing} className="hidden w-full sm:block print:block" />
+                        <Drawing id={o.drawing} className="hidden w-full sm:block lg:hidden xl:block print:hidden" />
                         <span><span className="block text-xl font-title leading-tight lg:text-2xl">{o.name}</span><span className="mt-1 block text-lg leading-snug text-soft">{o.text}</span></span>
                         <span className="col-start-2 text-2xl font-title sm:col-start-auto sm:text-right print:col-start-auto print:text-right">{price(o)}</span>
                       </label>
@@ -219,27 +219,25 @@ export default function ProposalPage({ proposal: p }: { proposal: Proposal }) {
                 )}
               </div>
 
-              <aside className="keep border-[1.5px] border-ink bg-paper lg:sticky lg:top-[calc(var(--nav)+1.5rem)]" aria-label="Total">
-                <div className="p-5 sm:p-7 print:grid print:grid-cols-2 print:gap-x-10 print:p-5" aria-live="polite">
-                  <div>
+              <aside className="keep flex flex-col border-[1.5px] border-ink bg-paper" aria-label="Total">
+                <div className="flex grow flex-col" aria-live="polite">
+                  <div className="flex grow flex-col justify-center p-5 sm:p-7 print:p-3">
                     <p className="text-lg font-semibold">Total</p>
-                    <p><Amount value={once} className="display block text-[clamp(3.4rem,6vw,5.5rem)] tabular-nums print:!text-[40pt]" /></p>
+                    <p><Amount value={once} className="display block text-[clamp(3.4rem,8vw,7.5rem)] tabular-nums print:!text-[40pt]" /></p>
                     {monthly > 0 && <p className="mt-1 text-2xl font-title">+ <Amount value={monthly} /> por mes</p>}
                   </div>
-                  <div className="mt-7 print:mt-0">
-                    <p className="font-semibold">En {p.payments.length === 1 ? "un pago" : `${p.payments.length} pagos`}</p>
-                    <ul className="mt-2.5 flex border-[1.5px] border-ink">
-                      {p.payments.map((x, i) => (
-                        <li key={x.when} style={{ flex: `${x.percent} 1 0%` }} className={`min-w-0 border-ink p-3 sm:p-4 [&+&]:border-l-[1.5px] ${i ? "bg-white" : "bg-folder-yellow"}`}>
-                          <Amount value={(once * x.percent) / 100} className="block text-xl font-title" />
-                          <span className="block leading-snug">{x.when}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="px-5 pb-2.5 font-semibold sm:px-7 print:px-3">En {p.payments.length === 1 ? "un pago" : `${p.payments.length} pagos`}</p>
+                  <ul className="flex border-t-[1.5px] border-ink">
+                    {p.payments.map((x, i) => (
+                      <li key={x.when} style={{ flex: `${x.percent} 1 0%` }} className={`min-w-0 border-ink px-5 py-4 sm:px-7 lg:py-6 print:px-3 print:py-2.5 [&+&]:border-l-[1.5px] ${i ? "bg-white" : "bg-folder-yellow"}`}>
+                        <Amount value={(once * x.percent) / 100} className="block text-xl font-title lg:text-2xl print:text-xl" />
+                        <span className="block leading-snug">{x.when}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
                 {p.services?.some((s) => has(s.needs)) && (
-                  <div className="border-t-[1.5px] border-ink bg-white p-5 sm:px-7 print:p-4">
+                  <div className="border-t-[1.5px] border-ink bg-white p-5 sm:px-7 print:p-3">
                     <p className="font-semibold">Servicios a nombre de ustedes, aparte</p>
                     <dl className="mt-1.5">
                       {p.services.filter((s) => has(s.needs)).map((s) => <div key={s.name} className="flex flex-wrap justify-between gap-x-4 py-1"><dt className="text-soft">{s.name}</dt><dd className="font-semibold">{s.amount}</dd></div>)}
@@ -279,7 +277,7 @@ export default function ProposalPage({ proposal: p }: { proposal: Proposal }) {
           </div>
         </section>
 
-        <section id="condiciones" className="section border-t-[1.5px] border-ink bg-white print:border-0 print:pb-0 print:pt-6" aria-labelledby="hace-falta">
+        <section id="condiciones" className="section keep border-t-[1.5px] border-ink bg-white print:border-0 print:pb-0 print:pt-6" aria-labelledby="hace-falta">
           <div className="wrap grid gap-14 lg:grid-cols-[7fr_5fr] lg:gap-16 print:grid-cols-[7fr_5fr] print:gap-10">
             <div>
               <Title id="hace-falta" size="md">Qué hace falta para empezar</Title>
