@@ -1,271 +1,113 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-
-import icon from "../public/assets/icons/icon.webp";
-import brush from "../public/assets/icons/brush.svg";
-import programming from "../public/assets/icons/programming.svg";
-import character from "../public/assets/images/character.webp";
-import {
-  HTML,
-  CSS,
-  JS,
-  TS,
-  GIT,
-  REACT,
-  NEXT,
-  ANGULAR,
-  TAILWIND,
-  BOOTSTRAP,
-  DJANGO,
-  NODE,
-  SUPABASE,
-  FIREBASE,
-} from "../components/Languages";
-import {
-  FIGMA,
-  PHOTOSHOP,
-  ILLUSTRATOR,
-  PREMIERE,
-  AFTER,
-} from "../components/Tools";
-
-import commerce from "../public/assets/images/projects/commerce.webp";
-import movieSearch from "../public/assets/images/projects/movieSearch.webp";
-import vendgenix from "../public/assets/images/projects/vendgenix.webp";
-import Project from "../components/Project";
+import About from "../components/About";
+import { Title } from "../components/Bits";
+import Brands from "../components/Brands";
+import Cases from "../components/Cases";
+import Character from "../components/Character";
 import ContactForm from "../components/ContactForm";
+import Faq from "../components/Faq";
 import Footer from "../components/Footer";
-import { useEffect, useState } from "react";
-import portfolio from "../public/assets/images/projects/portfolio.webp";
+import Gallery from "../components/Gallery";
+import Hero from "../components/Hero";
+import { useReveals } from "../components/motion";
+import Process from "../components/Process";
+import Products from "../components/Products";
+import type { Gesture } from "../components/useCharacterRig";
+import { folders, links, type Need } from "../data";
 
-const Home = () => {
+const NAV = [["trabajos", "work"], ["productos", "products"], ["proceso", "process"], ["preguntas", "faq"]];
+
+export default function Home() {
   const [t, i18n] = useTranslation("global");
+  const main = useRef<HTMLElement>(null);
+  const [need, setNeed] = useState<{ id: Need; at: number } | null>(null);
+  const [sent, setSent] = useState(false);
+  const [gesture, setGesture] = useState<Gesture>();
+  useReveals(main);
 
-  const [langText, setlangText] = useState(t("home.hover-icons"));
-  const [designText, setDesignText] = useState(t("home.hover-icons"));
+  const react = (kind: Gesture["kind"]) => setGesture({ kind, at: Date.now() });
 
   useEffect(() => {
-    setlangText(t("home.hover-icons"));
-    setDesignText(t("home.hover-icons"));
+    document.documentElement.lang = i18n.language;
+    document.title = t("meta.title");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.description"));
   }, [i18n.language, t]);
 
-  const languages = [
-    { el: <HTML />, text: "HTML" },
-    { el: <CSS />, text: "CSS" },
-    { el: <JS />, text: "JavaScript" },
-    { el: <TS />, text: "TypeScript" },
-    { el: <GIT />, text: "Git" },
-    { el: <REACT />, text: "React" },
-    { el: <NEXT />, text: "Next" },
-    { el: <ANGULAR />, text: "Angular" },
-    { el: <TAILWIND />, text: "Tailwind CSS" },
-    { el: <BOOTSTRAP />, text: "Bootstrap" },
-    { el: <NODE />, text: "NodeJs" },
-    { el: <DJANGO />, text: "Django" },
-    { el: <SUPABASE />, text: "Supabase" },
-    { el: <FIREBASE />, text: "Firebase" },
-  ];
+  const switchLanguage = () => {
+    const next = i18n.language === "en" ? "es" : "en";
+    i18n.changeLanguage(next);
+    localStorage.setItem("lang", next);
+  };
 
-  const designTools = [
-    { el: <FIGMA />, text: "Figma" },
-    { el: <PHOTOSHOP />, text: "Photoshop" },
-    { el: <ILLUSTRATOR />, text: "Illustrator" },
-    { el: <PREMIERE />, text: "Premiere Pro" },
-    { el: <AFTER />, text: "After Effects" },
-  ];
+  const pickNeed = (id: Need) => {
+    setNeed({ id, at: Date.now() });
+    document.getElementById("contacto")?.scrollIntoView();
+  };
 
   return (
-    <main className="flex flex-col gap-12 text-center">
-      {/* Navbar*/}
-      <nav className="mx-4 my-6 flex items-center justify-between md:mx-14">
-        <a href="/">
-          <img className="max-w-[47px]" src={icon} alt={t("home.icon")} />
-        </a>
-        <div className="flex items-center gap-8">
-          <button
-            onClick={() =>
-              i18n.changeLanguage(i18n.language === "en" ? "es" : "en")
-            }
-            className="flex gap-1 text-xl text-main hover:text-black"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
-              <path d="M3.6 9h16.8"></path>
-              <path d="M3.6 15h16.8"></path>
-              <path d="M11.5 3a17 17 0 0 0 0 18"></path>
-              <path d="M12.5 3a17 17 0 0 1 0 18"></path>
-            </svg>
-            {i18n.language === "en" ? "EN" : "ES"}
-          </button>
-          <a
-            className="flex items-center gap-1 rounded-full border-[2px] border-main p-2 px-6 text-xl font-semibold text-main transition-colors hover:bg-main hover:text-white"
-            href="#contact"
-          >
-            {t("home.contact-me")}
+    <>
+      <a href="#trabajos" className="sr-only z-50 bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        {t("nav.skip")}
+      </a>
+
+      <nav className="sticky top-0 z-40 h-[var(--nav)] bg-paper">
+        <div className="wrap flex h-full items-center gap-x-1 sm:gap-x-2">
+          <a href="/" className="mr-auto flex min-h-[2.75rem] items-center gap-2.5 whitespace-nowrap text-xl font-title sm:text-2xl">
+            <img src="/icon.webp" alt="" width={300} height={299} className="h-9 w-9" />
+            Franco Aguirre
           </a>
+          {NAV.map(([id, key]) => (
+            <a key={id} href={`#${id}`} className="hidden min-h-[2.75rem] items-center px-3 font-semibold underline-offset-[.3em] hover:underline lg:flex">{t(`nav.${key}`)}</a>
+          ))}
+          <button type="button" onClick={switchLanguage} aria-label={t("nav.langLabel")} className="flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-1.5 px-2 font-semibold underline-offset-[.3em] hover:underline">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden><circle cx={12} cy={12} r={9} /><path d="M3.5 9h17M3.5 15h17M12 3c-5 5.500-5 12.500 0 18M12 3c5 5.500 5 12.500 0 18" /></svg>
+            {t("nav.lang")}
+          </button>
+          <a href="#contacto" className="btn ml-2 hidden !min-h-[2.75rem] !px-5 !py-2 !text-base md:inline-flex">{t("nav.action")}</a>
         </div>
       </nav>
 
-      {/* Hero */}
-      <header className="mx-4 flex flex-col items-center gap-2 md:mx-24">
-        <h1 className="text-5xl font-bold">{t("home.hero-title")}</h1>
-        <h3 className="text-3xl font-semibold">{t("home.hero-subtitle")}</h3>
-        <img className="mt-6 max-w-[200px]" src={character} alt="" />
-      </header>
+      <Hero onNeed={pickNeed} />
 
-      {/* Presentation */}
-      <section className="bg-main text-white">
-        <div className="mx-4 my-24 flex flex-col items-center gap-2 text-justify md:m-36 lg:mx-72">
-          <h2 className="text-3xl font-bold">{t("home.presentation")}</h2>
-          <p className="text-lg font-medium">
-            {t("home.presentation-description")}
-          </p>
-        </div>
-      </section>
+      <main ref={main}>
+        <Brands />
+        <Cases />
+        <Gallery />
+        <Products />
+        <Process />
+        <About />
+        <Faq />
 
-      {/* Frontend & Designer Sections */}
-      <section className="mx-4 mt-[-8rem] grid justify-center gap-1 text-[#141C3A] md:mx-14 md:mt-[-10rem] lg:grid-cols-2">
-        {/* Frontend */}
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-white px-16 py-8 shadow-lg">
-          <div className="rounded-full bg-main p-3">
-            <img src={programming} alt={t("home.frontend-title")} />
+        <section id="contacto" className="overflow-clip bg-celeste pt-20 lg:pt-28" aria-labelledby="contact-title">
+          <div className="wrap grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
+            <div className="flex flex-col">
+              <Title id="contact-title" script={t("contact.script")} under="#91b2de">{t("contact.title")}</Title>
+              <p className="mt-6 text-lg lg:text-xl">
+                {t("contact.direct")}{" "}
+                <a className="font-bold underline decoration-2 underline-offset-4 [overflow-wrap:anywhere]" href={`mailto:${links.email}`}>{links.email}</a>
+              </p>
+              <Character
+                gesture={gesture}
+                mood={sent ? "happy" : "open"}
+                prop={folders.find((f) => f.id === need?.id)?.prop}
+                className="mt-auto hidden w-[min(38rem,112%)] self-center pt-10 lg:-ml-[6%] lg:block"
+              />
+            </div>
+            <div className="pb-16 lg:pb-24">
+              <ContactForm
+                need={need}
+                onNeed={(id) => setNeed({ id, at: 0 })}
+                onSent={() => { setSent(true); react("yes"); }}
+                onYes={() => react("yes")}
+                onNo={() => react("no")}
+              />
+            </div>
           </div>
-          <h2 className="text-3xl font-bold">{t("home.frontend-title")}</h2>
-          <h3 className="text-xl ">{t("home.frontend-description")}</h3>
-          <h3 className="mt-4 text-xl font-semibold text-main">
-            {t("home.frontend-languages-title")}
-          </h3>
-          <div className="flex flex-wrap justify-center gap-1 text-2xl">
-            {languages?.map((item) => {
-              return (
-                <div
-                  key={item.text}
-                  className="flex flex-col items-center"
-                  onMouseEnter={() => {
-                    setlangText(item.text);
-                  }}
-                  onMouseLeave={() => {
-                    setlangText(t("home.hover-icons"));
-                  }}
-                >
-                  {item.el}
-                </div>
-              );
-            })}
-          </div>
-          <h3 className="mt-2 text-xl font-semibold text-main">{langText}</h3>
-        </div>
-
-        {/* Designer */}
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-white px-16 py-8 shadow-lg">
-          <div className="rounded-full bg-main p-3">
-            <img src={brush} alt={t("home.designer-title")} />
-          </div>
-          <h2 className="text-3xl font-bold">{t("home.designer-title")}</h2>
-          <h3 className="text-xl ">{t("home.designer-description")}</h3>
-          <h3 className="mt-4 text-xl font-semibold text-main">
-            {t("home.designer-tools-title")}
-          </h3>
-          <div className="flex flex-wrap justify-center gap-1 text-2xl">
-            {designTools?.map((item) => {
-              return (
-                <div
-                  key={item.text}
-                  className="flex flex-col items-center"
-                  onMouseEnter={() => {
-                    setDesignText(item.text);
-                  }}
-                  onMouseLeave={() => {
-                    setDesignText(t("home.hover-icons"));
-                  }}
-                >
-                  {item.el}
-                </div>
-              );
-            })}
-          </div>
-          <h3 className="mt-2 text-xl font-semibold text-main">{designText}</h3>
-        </div>
-      </section>
-
-      {/* Recent Work Section */}
-      <section className="mx-4 mt-5 flex flex-col items-center gap-6 md:mx-24 md:mt-10">
-        <h2 className="text-3xl font-bold">{t("home.recent-work-title")}</h2>
-        <ul className="flex flex-col gap-2 text-white md:flex-row">
-          <Project
-            img={vendgenix}
-            description={t("home.recent-work-vendgenix")}
-            button={t("home.recent-work-learnMore")}
-            link="https://vendgenix-delta.vercel.app/"
-          />
-          <Project
-            img={movieSearch}
-            description={t("home.recent-work-movie")}
-            button={t("home.recent-work-learnMore")}
-            link="https://github.com/FrancoAguirre112/movie-search-react-tailwind-js"
-          />
-          <Project
-            img={commerce}
-            description={t("home.recent-work-commerce")}
-            button={t("home.recent-work-learnMore")}
-            link="https://github.com/FrancoAguirre112/adaptable-ecommerce-react-tailwind-typescript-axios-yup-zod-zustand"
-          />
-          <Project
-            img={portfolio}
-            description={t("home.recent-work-fullportfolio")}
-            button={t("home.recent-work-learnMore")}
-            link="https://github.com/FrancoAguirre112/portfolio-FrontEnd"
-          />
-        </ul>
-        <a
-          className="flex items-center gap-1 rounded-full border-[2px] border-main p-2 px-6 text-xl font-semibold text-main transition-colors hover:bg-main hover:text-white"
-          href="https://github.com/FrancoAguirre112"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t("home.recent-work-more")}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            strokeWidth="2"
-            stroke="currentColor"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path>
-            <path d="M11 13l9 -9"></path>
-            <path d="M15 4h5v5"></path>
-          </svg>
-        </a>
-      </section>
-
-      {/* Contact & Footer */}
-      <div className="mt-5 md:mt-10">
-        <section
-          id="contact"
-          className="relative z-10 mx-4 mb-[-8rem] md:mx-14"
-        >
-          <ContactForm />
         </section>
+      </main>
 
-        <Footer />
-      </div>
-    </main>
+      <Footer nav={NAV} />
+    </>
   );
-};
-
-export default Home;
+}

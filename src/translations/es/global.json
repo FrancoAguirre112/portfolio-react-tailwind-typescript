@@ -1,36 +1,402 @@
 {
-    "home": {
-        "icon": "Icono para el portafolio de Franco Aguirre",
-        "hero-title": "Desarrollador Frontend",
-        "hero-subtitle": "Transformando desafíos en soluciones.",
-        "presentation": "Hola, soy Franco Aguirre",
-        "presentation-description": "Como desarrollador frontend comprometido y completando una carrera en Ingeniería Informática, he liderado varios proyectos personales, colaborando con equipos de pequeñas y medianas dimensiones. Mi rol siempre ha involucrado crear remedios tecnológicos innovadores y optimizar flujos de trabajo. Tengo confianza en abordar tareas complejas con soluciones oportunas y efectivas.",
-        "frontend-title": "Desarrollador Frontend",
-        "frontend-description": "Canalizando ideas en una realidad interactiva.",
-        "frontend-languages-title": "Puedo hablar:",
-        "frontend-languages": "HTML, CSS, JavaScript, TypeScript, Git, React, Angular, Tailwind, Bootstrap",
-        "designer-title": "Diseñador",
-        "designer-description": "Fusionando funcionalidad con una estética limpia.",
-        "designer-tools-title": "Puedo usar:",
-        "recent-work-title": "Mi Trabajo Reciente",
-        "recent-work-vendgenix": "Plataforma de email marketing completamente funcional",
-        "recent-work-commerce": "Comercio electrónico controlado desde un Google Sheet",
-        "recent-work-movie": "Sitio web de búsqueda de películas utilizando la API de OMDB",
-        "recent-work-fullportfolio": "Un proyecto de portafolio fullstack",
-        "recent-work-learnMore": "Saber más",
-        "recent-work-more": "Ver más en Github",
-        "interested-title": "¿Interesado en colaborar conmigo?",
-        "iterested-subtitle": "Siempre estoy abierto a discutir oportunidades de colaboración.",
-        "form-name": "Nombre",
-        "form-email": "Correo electrónico",
-        "form-message": "Mensaje",
-        "form-submit": "Enviar",
-        "contact-me": "Contáctame",
-        "form-error-name": "El campo Nombre es requerido",
-        "form-error-email-required": "El campo Correo electrónico es requerido",
-        "form-error-email-invalid": "El Correo electrónico es inválido",
-        "form-error-message": "El campo Mensaje es requerido",
-        "hover-icons": "Pasa el cursor sobre los iconos.",
-        "form-thank": "Gracias! Te responderé lo antes posible."
+  "nav": {
+    "work": "Trabajos",
+    "products": "Productos",
+    "process": "Proceso",
+    "faq": "Preguntas",
+    "action": "Contame tu proyecto",
+    "skip": "Saltar al contenido",
+    "lang": "EN",
+    "langLabel": "Ver el sitio en inglés"
+  },
+  "hero": {
+    "script": "Traé la idea,",
+    "title": "YO HAGO LA WEB",
+    "lead": "Soy Franco Aguirre, desarrollador full stack desde 2021. Diseño, programo y dejo todo online.",
+    "secondary": "Ver trabajos",
+    "proof": {
+      "clients": "14 sitios de clientes online",
+      "products": "3 productos que creé"
+    },
+    "character": "Ilustración de Franco: pelo largo marrón oscuro, barba y polera azul"
+  },
+  "folders": {
+    "label": "¿Qué necesitás?",
+    "seen": "Ya lo hice en",
+    "close": "Cerrar",
+    "items": {
+      "store": {
+        "file": "mi_tienda",
+        "need": "Quiero vender online",
+        "line": "Mármol, instrumentos y productos saludables ya tienen su tienda."
+      },
+      "bookings": {
+        "file": "mis_turnos",
+        "need": "Quiero recibir turnos y consultas",
+        "line": "El paciente elige qué consultar y pide el turno por WhatsApp."
+      },
+      "app": {
+        "file": "mi_sistema",
+        "need": "Necesito un sistema o una app",
+        "line": "Cada carnicería maneja sus pedidos y la marca ve toda la red."
+      },
+      "wow": {
+        "file": "efecto_wow",
+        "need": "Quiero un sitio que impresione",
+        "line": "Una laguna que se transforma mientras bajás."
+      },
+      "company": {
+        "file": "mi_empresa",
+        "need": "Quiero mostrar lo que hago",
+        "line": "Un centro de retiros, una agencia de actores y un mayorista, cada uno con su propia cara."
+      },
+      "auto": {
+        "file": "en_automatico",
+        "need": "Quiero dejar de hacerlo a mano",
+        "line": "Un reporte que junta Meta y Google Ads. Una venta que se marca desde el chat."
+      }
+    },
+    "works": {
+      "tribeca": "Muebles de mármol, con carrito y cuentas",
+      "showmusic": "Instrumentos, audio y equipos de DJ",
+      "mermoz": "Tienda con consulta nutricional online",
+      "vista": "Clínica de ojos en Neuquén",
+      "carnes": "Varias carnicerías, cada una con su panel",
+      "terminado": "Tableros de tareas para equipos",
+      "chula": "El sitio de la agencia, en movimiento",
+      "berna": "Limpieza de lagunas en barrios privados",
+      "pepem": "Retiros en Tulum, en dos idiomas",
+      "loureiro": "Una ficha por cada intérprete",
+      "central": "Mayorista de perfumería y limpieza",
+      "metriq": "Reportes de publicidad para agencias",
+      "intrakio": "CRM para WhatsApp"
     }
+  },
+  "cases": {
+    "script": "Esto ya",
+    "title": "ESTÁ FUNCIONANDO",
+    "number": "Caso {{n}}",
+    "challengeLabel": "Desafío",
+    "didLabel": "Qué hice",
+    "resultLabel": "Qué quedó",
+    "visit": "Visitar {{name}}",
+    "items": {
+      "mcdonalds": {
+        "name": "McDonald's",
+        "script": "Un juego de Halloween",
+        "title": "PARA MCDONALD'S",
+        "challenge": "Llevar los baldes de Halloween de la Cajita Feliz a un juego que se entienda al toque.",
+        "did": "Programé una partida de 30 segundos: movés el balde, atajás los caramelos y cada vez caen más rápido.",
+        "results": [
+          "Jugar con un dedo",
+          "Sumar puntos",
+          "Volver a jugar"
+        ],
+        "date": "Octubre de 2025"
+      },
+      "carnes": {
+        "name": "Carnes Market",
+        "script": "Varias carnicerías,",
+        "title": "UN SOLO SITIO",
+        "challenge": "Reunir varias carnicerías sin mezclar los productos ni los pedidos de cada una.",
+        "did": "Armé la compra por barrio y un panel para cada carnicería. La marca ve toda la red.",
+        "results": [
+          "Buscar por barrio",
+          "Elegir el gramaje",
+          "Pagar online",
+          "Seguir pedidos y métricas"
+        ]
+      },
+      "tribeca": {
+        "name": "Tribeca Haus",
+        "script": "Muebles de mármol,",
+        "title": "AL CARRITO",
+        "challenge": "Vender por internet piezas que uno quiere mirar de cerca.",
+        "did": "Hice la tienda con catálogo, carrito y una cuenta para cada cliente.",
+        "results": [
+          "Recorrer el catálogo",
+          "Sumar al carrito",
+          "Entrar a tu cuenta"
+        ]
+      },
+      "chula": {
+        "name": "CHULA",
+        "script": "El sitio de la agencia,",
+        "title": "EN MOVIMIENTO",
+        "challenge": "Que la web de la agencia mostrara su forma de trabajar desde el primer scroll.",
+        "did": "Trabajé el diseño con ellos, lo programé y le di movimiento.",
+        "results": [
+          "Animaciones propias",
+          "La marca en toda la página"
+        ]
+      },
+      "vista": {
+        "name": "VISTA Oftalmólogos",
+        "script": "Primero elegís,",
+        "title": "DESPUÉS PEDÍS TURNO",
+        "challenge": "Que el paciente llegue al turno sabiendo qué quiere consultar.",
+        "did": "Armé un recorrido que arranca por el motivo de la consulta y termina en el chat de la clínica.",
+        "results": [
+          "Elegir qué consultar",
+          "Pedir turno por WhatsApp"
+        ]
+      }
+    },
+    "play": "Ver {{name}} en movimiento",
+    "pause": "Pausar"
+  },
+  "gallery": {
+    "script": "Más trabajos",
+    "title": "PARA CHUSMEAR",
+    "filtersLabel": "Tipo de trabajo",
+    "filters": {
+      "all": "Todos",
+      "stores": "Tiendas",
+      "companies": "Empresas",
+      "people": "Agencias y personas"
+    },
+    "visit": "Visitar {{name}}",
+    "items": {
+      "berna": {
+        "name": "Berna Internacional",
+        "line": "Limpieza de lagunas en barrios privados, contada con una laguna ilustrada."
+      },
+      "pepem": {
+        "name": "Pepem",
+        "line": "Centro de retiros en la selva de Tulum, en inglés y español."
+      },
+      "showmusic": {
+        "name": "Show Music",
+        "line": "Tienda de instrumentos, audio y equipos de DJ."
+      },
+      "loureiro": {
+        "name": "Adrián Loureiro",
+        "line": "Agencia de actores, con una ficha por intérprete."
+      },
+      "mermoz": {
+        "name": "Mermoz",
+        "line": "Tienda chilena de productos saludables, con consulta nutricional online."
+      },
+      "verne": {
+        "name": "Verne",
+        "line": "Agencia de publicidad."
+      },
+      "central": {
+        "name": "Central de Productos",
+        "line": "Mayorista de perfumería y limpieza."
+      },
+      "kiwatec": {
+        "name": "Kiwatec",
+        "line": "Alumbrado público inteligente."
+      },
+      "marina": {
+        "name": "Marina Méndez",
+        "line": "Portfolio de una ejecutiva de medios."
+      },
+      "padovani": {
+        "name": "Diesel Padovani",
+        "line": "Taller de motores diésel."
+      }
+    }
+  },
+  "products": {
+    "script": "También creo",
+    "title": "PRODUCTOS DESDE CERO",
+    "sample": "Demo con datos de ejemplo",
+    "visit": "Ir a {{name}}",
+    "items": {
+      "terminado": {
+        "line": "Tableros de tareas para equipos. Se comparten con un link, sin mails de invitación.",
+        "shots": [
+          "Crear, mover y terminar",
+          "Todo adentro de la tarea",
+          "Notas del equipo",
+          "Invitar con un link",
+          "Modo oscuro",
+          "En el celular"
+        ]
+      },
+      "metriq": {
+        "line": "Junta Meta, Google Ads y otras fuentes en un mismo reporte. RTN y CHULA lo usan para sus clientes.",
+        "shots": [
+          "Un reporte por cliente",
+          "Todas las cuentas juntas",
+          "De la visita a la venta",
+          "Cómo rinde cada anuncio",
+          "Campaña por campaña",
+          "En el celular"
+        ]
+      },
+      "intrakio": {
+        "line": "CRM para WhatsApp. Marcás la venta en el chat y tus anuncios aprenden a buscar compradores.",
+        "shots": [
+          "Del mensaje a la venta",
+          "Cada contacto en su etapa",
+          "Ventas y publicidad juntas",
+          "Respuestas automáticas",
+          "La venta vuelve a Meta y Google",
+          "En el celular"
+        ],
+        "note": "Se publica con la marca RTN Digital Hub."
+      }
+    }
+  },
+  "process": {
+    "script": "De tu idea",
+    "title": "A TU SITIO ONLINE",
+    "steps": {
+      "idea": {
+        "title": "En papel",
+        "line": "Me contás qué necesitás y definimos juntos qué hay que hacer."
+      },
+      "design": {
+        "title": "Diseñado",
+        "line": "Ves cómo va a quedar tu sitio. Si ya tenés el diseño, arrancamos de ahí."
+      },
+      "code": {
+        "title": "Programado",
+        "line": "Tenés un sitio que funciona y ya se puede tocar."
+      },
+      "live": {
+        "title": "Publicado",
+        "line": "Tu sitio queda online, con un link para mandarle a quien quieras."
+      }
+    }
+  },
+  "about": {
+    "script": "Hola, soy",
+    "title": "FRANCO AGUIRRE",
+    "p1": "Soy desarrollador full stack desde 2021: hago lo que se ve y lo que pasa detrás.",
+    "p2": "Trabajo desde Argentina, con agencias como RTN Digital Hub y CHULA, y también directo con clientes.",
+    "codeLabel": "Programo con",
+    "designLabel": "Diseño con",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "faq": {
+    "script": "Antes de",
+    "title": "QUE ME ESCRIBAS",
+    "items": {
+      "cost": {
+        "q": "¿Cuánto sale una web?",
+        "a": "Depende de lo que tenga que hacer. Mostrar tu empresa lleva menos trabajo que una tienda con pagos y cuentas. Contame qué necesitás y te paso el presupuesto."
+      },
+      "time": {
+        "q": "¿En cuánto tiempo está online?",
+        "a": "Depende de cuánto haya que hacer y de cuándo estén los textos y las fotos. Si tenés una fecha, contámela y te digo si es posible."
+      },
+      "ready": {
+        "q": "¿Qué tengo que tener listo?",
+        "a": "Con la idea alcanza. Si tenés logo, fotos o un sitio para rehacer, también sirven. Del diseño me puedo ocupar yo."
+      },
+      "update": {
+        "q": "¿Después puedo actualizar la web yo?",
+        "a": "Sí, con un panel propio. En Carnes Market, cada carnicería maneja sus pedidos desde el suyo. Contame qué vas a cambiar seguido y lo incluyo en el presupuesto."
+      },
+      "help": {
+        "q": "¿Y si la web deja de funcionar?",
+        "a": "Me escribís directo a mí, que la programé. Antes de empezar dejamos claro qué arreglos están incluidos y cuáles se cobran aparte."
+      },
+      "agencies": {
+        "q": "Tengo una agencia, ¿trabajás con nosotros?",
+        "a": "Sí, hoy trabajo con RTN Digital Hub y CHULA. Contame qué pidió tu cliente y qué parte necesitás que haga yo."
+      }
+    }
+  },
+  "contact": {
+    "script": "Ahora contame",
+    "title": "TU PROYECTO",
+    "direct": "O escribime directo a",
+    "progress": "Paso {{n}} de {{total}}",
+    "next": "Seguir",
+    "back": "Volver",
+    "need": {
+      "title": "¿Qué necesitás?",
+      "options": {
+        "store": "Una tienda online",
+        "bookings": "Turnos o consultas",
+        "app": "Un sistema o una app",
+        "wow": "Un sitio que impresione",
+        "company": "Un sitio para mi empresa",
+        "auto": "Automatizar algo",
+        "other": "Otra cosa"
+      }
+    },
+    "stage": {
+      "title": "¿Qué tenés hasta ahora?",
+      "options": {
+        "idea": "La idea",
+        "design": "El diseño hecho",
+        "site": "Un sitio para rehacer",
+        "agency": "Un cliente que lo pide"
+      }
+    },
+    "details": {
+      "title": "Contame un poco más",
+      "message": "¿Qué querés hacer?",
+      "messagePlaceholder": "Vendo cerámica y quiero que me compren por la web.",
+      "link": "Tu sitio actual o uno que te guste (opcional)",
+      "linkPlaceholder": "www.ejemplo.com",
+      "when": "¿Para cuándo? (opcional)",
+      "whenOptions": {
+        "soon": "Cuanto antes",
+        "months": "En unos meses",
+        "unsure": "Todavía no sé"
+      }
+    },
+    "person": {
+      "title": "¿A quién le respondo?",
+      "name": "Nombre",
+      "email": "Email",
+      "note": "Me llega por email y te respondo a esa dirección.",
+      "submit": "Mandar mi proyecto",
+      "sending": "Mandando…"
+    },
+    "summary": {
+      "title": "Tu proyecto",
+      "edit": "Cambiar",
+      "need": "Necesito",
+      "stage": "Ya tengo",
+      "message": "La idea",
+      "link": "Link",
+      "when": "Para cuándo",
+      "language": "Idioma",
+      "languageValue": "Español"
+    },
+    "errors": {
+      "message": "Contame en una frase qué querés hacer.",
+      "name": "Escribí tu nombre.",
+      "email": "Revisá el email. Tiene que ser como ana@ejemplo.com.",
+      "failed": "No se pudo mandar. Lo que escribiste sigue acá: probá otra vez o mandámelo a",
+      "copy": "Copiar mi mensaje",
+      "copied": "Mensaje copiado"
+    },
+    "done": {
+      "script": "Listo,",
+      "title": "YA ESTÁ ENVIADO",
+      "text": "Gracias, {{name}}. Te respondo a {{email}}.",
+      "more": "Seguir mirando trabajos"
+    }
+  },
+  "footer": {
+    "script": "Escribime a",
+    "sections": "Secciones",
+    "social": "Redes",
+    "note": "Diseñado y programado por Franco Aguirre.",
+    "top": "Volver arriba",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "copy": "Copiar email",
+    "copied": "¡Copiado!"
+  },
+  "meta": {
+    "title": "Franco Aguirre | Desarrollador full stack en Argentina",
+    "description": "Traé la idea, yo hago la web. Tiendas, turnos, sistemas y sitios con movimiento, con 14 sitios de clientes online para mirar.",
+    "ogTitle": "Traé la idea, yo hago la web",
+    "ogDescription": "Franco Aguirre, desarrollador full stack desde 2021."
+  },
+  "brands": {
+    "script": "Ya trabajé",
+    "title": "CON ESTAS MARCAS"
+  }
 }

@@ -1,36 +1,402 @@
 {
-    "home": {
-        "icon": "Icon for Franco Aguirre's porfolio",
-        "hero-title": "Frontend Developer",
-        "hero-subtitle": "Transforming challenges into solutions.",
-        "presentation": "Hi, I'm Franco Aguirre",
-        "presentation-description": "As a committed front-end developer completing a Computer Engineering degree, I've led various personal projects, collaborating with teams of small and medium sizes. My role always involved creating innovative technological remedies and optimizing workflows. I'm confident in tackling complex tasks with timely, effective solutions.",
-        "frontend-title": "Front-end Developer",
-        "frontend-description": "Channeling ideas into interactive reality.",
-        "frontend-languages-title": "I can speak:",
-        "frontend-languages": "HTML, CSS, JavaScript, Typescript, Git, React, Angular, Tailwind, Bootstrap",
-        "designer-title": "Designer",
-        "designer-description": "Merging functionality with a clean aesthetic.",
-        "designer-tools-title": "I can use:",
-        "recent-work-title": "My Recent Work",
-        "recent-work-vendgenix": "Fully functional email marketing platform",
-        "recent-work-commerce": "Eccommerce controlled from a google sheet's document",
-        "recent-work-movie": "Movie search website utilizing the OMDB API",
-        "recent-work-fullportfolio": "A fullstack porfolio project",
-        "recent-work-learnMore": "Learn more",
-        "recent-work-more": "See more on Github",
-        "interested-title": "Interested in collaborating with me?",
-        "iterested-subtitle": "I am always open to discussing partnership opportunities.",
-        "form-name": "Name",
-        "form-email": "Email",
-        "form-message": "Message",
-        "form-submit": "Submit",
-        "contact-me": "Contact Me",
-        "form-error-name": "Name is required",
-        "form-error-email-required": "Email is required",
-        "form-error-email-invalid": "Email is invalid",
-        "form-error-message": "Message is required",
-        "hover-icons": "Hover over the icons.",
-        "form-thank": "Thank you! I will write back to you shortly."
+  "nav": {
+    "work": "Work",
+    "products": "Products",
+    "process": "Process",
+    "faq": "Questions",
+    "action": "Tell me about your project",
+    "skip": "Skip to content",
+    "lang": "ES",
+    "langLabel": "View the site in Spanish"
+  },
+  "hero": {
+    "script": "Bring the idea,",
+    "title": "I'LL BUILD THE SITE",
+    "lead": "I'm Franco Aguirre, a full stack developer since 2021. I design it, code it and put it online.",
+    "secondary": "See the work",
+    "proof": {
+      "clients": "14 client sites online",
+      "products": "3 products I created"
+    },
+    "character": "Illustration of Franco: long dark brown hair, beard and navy turtleneck"
+  },
+  "folders": {
+    "label": "What do you need?",
+    "seen": "I've done it for",
+    "close": "Close",
+    "items": {
+      "store": {
+        "file": "my_store",
+        "need": "I want to sell online",
+        "line": "Marble, instruments and health products already have their store."
+      },
+      "bookings": {
+        "file": "my_bookings",
+        "need": "I want bookings and enquiries",
+        "line": "Patients choose what they need and book through WhatsApp."
+      },
+      "app": {
+        "file": "my_app",
+        "need": "I need a system or an app",
+        "line": "Each butcher runs its own orders and the brand sees the whole network."
+      },
+      "wow": {
+        "file": "wow_effect",
+        "need": "I want a site that impresses",
+        "line": "A lagoon that transforms as you scroll."
+      },
+      "company": {
+        "file": "my_company",
+        "need": "I want to show what I do",
+        "line": "A retreat centre, a talent agency and a wholesaler, each with a face of its own."
+      },
+      "auto": {
+        "file": "on_autopilot",
+        "need": "I want to stop doing it by hand",
+        "line": "One report for Meta and Google Ads. A sale you mark right in the chat."
+      }
+    },
+    "works": {
+      "tribeca": "Marble furniture, with cart and accounts",
+      "showmusic": "Instruments, audio and DJ gear",
+      "mermoz": "Store with online nutrition appointments",
+      "vista": "Eye clinic in Neuquén, Argentina",
+      "carnes": "Several butchers, each with its own panel",
+      "terminado": "Task boards for teams",
+      "chula": "The agency's site, in motion",
+      "berna": "Lagoon cleaning for gated communities",
+      "pepem": "Retreats in Tulum, in two languages",
+      "loureiro": "A page for every actor",
+      "central": "Toiletries and cleaning wholesaler",
+      "metriq": "Ad reports for agencies",
+      "intrakio": "A CRM for WhatsApp"
     }
+  },
+  "cases": {
+    "script": "Already",
+    "title": "UP AND RUNNING",
+    "number": "Case {{n}}",
+    "challengeLabel": "Challenge",
+    "didLabel": "What I did",
+    "resultLabel": "What's live now",
+    "visit": "Visit {{name}}",
+    "items": {
+      "mcdonalds": {
+        "name": "McDonald's",
+        "script": "A Halloween game",
+        "title": "FOR MCDONALD'S",
+        "challenge": "Turn the Halloween Happy Meal pails into a game anyone gets right away.",
+        "did": "I built a 30-second match: move the pail, catch the candy, and it falls faster and faster.",
+        "results": [
+          "Play with one finger",
+          "Score points",
+          "Play again"
+        ],
+        "date": "October 2025"
+      },
+      "carnes": {
+        "name": "Carnes Market",
+        "script": "Several butchers,",
+        "title": "ONE WEBSITE",
+        "challenge": "Bring several butchers together without mixing up their products or their orders.",
+        "did": "I built shopping by neighbourhood and a panel for each butcher. The brand sees the whole network.",
+        "results": [
+          "Search by neighbourhood",
+          "Pick the weight",
+          "Pay online",
+          "Track orders and metrics"
+        ]
+      },
+      "tribeca": {
+        "name": "Tribeca Haus",
+        "script": "Marble furniture,",
+        "title": "STRAIGHT TO CART",
+        "challenge": "Sell pieces online that you'd want to see up close.",
+        "did": "I built the store with a catalogue, a cart and an account for each customer.",
+        "results": [
+          "Browse the catalogue",
+          "Add to cart",
+          "Sign in to your account"
+        ]
+      },
+      "chula": {
+        "name": "CHULA",
+        "script": "The agency's site,",
+        "title": "IN MOTION",
+        "challenge": "Have the agency's website show how they work from the first scroll.",
+        "did": "I worked on the design with them, coded it and made it move.",
+        "results": [
+          "Its own animations",
+          "The brand across the whole page"
+        ]
+      },
+      "vista": {
+        "name": "VISTA Oftalmólogos",
+        "script": "First you choose,",
+        "title": "THEN YOU BOOK",
+        "challenge": "Get patients to the booking already knowing what they want to ask about.",
+        "did": "I built a path that starts with the reason for the visit and ends in the clinic's chat.",
+        "results": [
+          "Choose what you need",
+          "Book through WhatsApp"
+        ]
+      }
+    },
+    "play": "See {{name}} in motion",
+    "pause": "Pause"
+  },
+  "gallery": {
+    "script": "More sites",
+    "title": "WORTH A CLICK",
+    "filtersLabel": "Type of work",
+    "filters": {
+      "all": "All",
+      "stores": "Stores",
+      "companies": "Companies",
+      "people": "Agencies and people"
+    },
+    "visit": "Visit {{name}}",
+    "items": {
+      "berna": {
+        "name": "Berna Internacional",
+        "line": "Lagoon cleaning for gated communities, told through an illustrated lagoon."
+      },
+      "pepem": {
+        "name": "Pepem",
+        "line": "Retreat centre in the Tulum jungle, in English and Spanish."
+      },
+      "showmusic": {
+        "name": "Show Music",
+        "line": "Store for instruments, audio and DJ gear."
+      },
+      "loureiro": {
+        "name": "Adrián Loureiro",
+        "line": "Talent agency, with a page for every actor."
+      },
+      "mermoz": {
+        "name": "Mermoz",
+        "line": "Chilean health store with online nutrition appointments."
+      },
+      "verne": {
+        "name": "Verne",
+        "line": "Advertising agency."
+      },
+      "central": {
+        "name": "Central de Productos",
+        "line": "Wholesaler of toiletries and cleaning products."
+      },
+      "kiwatec": {
+        "name": "Kiwatec",
+        "line": "Smart street lighting."
+      },
+      "marina": {
+        "name": "Marina Méndez",
+        "line": "Portfolio of a media executive."
+      },
+      "padovani": {
+        "name": "Diesel Padovani",
+        "line": "Diesel engine workshop."
+      }
+    }
+  },
+  "products": {
+    "script": "I also create",
+    "title": "PRODUCTS FROM SCRATCH",
+    "sample": "Demo with sample data",
+    "visit": "Go to {{name}}",
+    "items": {
+      "terminado": {
+        "line": "Task boards for teams. You share them with a link, no invitation emails.",
+        "shots": [
+          "Create, move and finish",
+          "Everything inside the task",
+          "Team notes",
+          "Invite with a link",
+          "Dark mode",
+          "On your phone"
+        ]
+      },
+      "metriq": {
+        "line": "Brings Meta, Google Ads and other sources into one report. RTN and CHULA use it for their clients.",
+        "shots": [
+          "One report per client",
+          "Every account together",
+          "From visit to sale",
+          "How each ad performs",
+          "Campaign by campaign",
+          "On your phone"
+        ]
+      },
+      "intrakio": {
+        "line": "A CRM for WhatsApp. You mark the sale in the chat and your ads learn to look for buyers.",
+        "shots": [
+          "From message to sale",
+          "Every contact at its stage",
+          "Sales and ads together",
+          "Automatic replies",
+          "Sales go back to Meta and Google",
+          "On your phone"
+        ],
+        "note": "Published under the RTN Digital Hub brand."
+      }
+    }
+  },
+  "process": {
+    "script": "From your idea",
+    "title": "TO A LIVE SITE",
+    "steps": {
+      "idea": {
+        "title": "On paper",
+        "line": "You tell me what you need and we work out together what has to be done."
+      },
+      "design": {
+        "title": "Designed",
+        "line": "You see what your site will look like. If you already have a design, we start there."
+      },
+      "code": {
+        "title": "Coded",
+        "line": "You have a site that works and that you can already click through."
+      },
+      "live": {
+        "title": "Published",
+        "line": "Your site is online, with a link to send to anyone you like."
+      }
+    }
+  },
+  "about": {
+    "script": "Hi, I'm",
+    "title": "FRANCO AGUIRRE",
+    "p1": "I've been a full stack developer since 2021: I build the part you see and the part that runs behind it.",
+    "p2": "I work from Argentina, with agencies such as RTN Digital Hub and CHULA, and directly with clients.",
+    "codeLabel": "I code with",
+    "designLabel": "I design with",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "faq": {
+    "script": "Before you",
+    "title": "WRITE TO ME",
+    "items": {
+      "cost": {
+        "q": "How much does a website cost?",
+        "a": "It depends on what it has to do. A site that presents your company takes less work than a store with payments and customer accounts. Tell me what you need and I'll send you a quote."
+      },
+      "time": {
+        "q": "How soon can it be online?",
+        "a": "It depends on how much there is to build and when the text and photos are ready. If you have a date in mind, tell me and I'll let you know if it's doable."
+      },
+      "ready": {
+        "q": "What do I need to have ready?",
+        "a": "The idea is enough. If you have a logo, photos or a site you want redone, those help too. I can take care of the design."
+      },
+      "update": {
+        "q": "Can I update the site myself afterwards?",
+        "a": "Yes, with your own admin panel. On Carnes Market, each butcher manages its orders from its own. Tell me what you'll change often and I'll include it in the quote."
+      },
+      "help": {
+        "q": "What if the site stops working?",
+        "a": "You write straight to me, the person who coded it. Before we start, we agree on which fixes are included and which are charged separately."
+      },
+      "agencies": {
+        "q": "I run an agency. Can we work together?",
+        "a": "Yes, I currently work with RTN Digital Hub and CHULA. Tell me what your client asked for and which part you need me to do."
+      }
+    }
+  },
+  "contact": {
+    "script": "Now tell me",
+    "title": "ABOUT YOUR PROJECT",
+    "direct": "Or write to me at",
+    "progress": "Step {{n}} of {{total}}",
+    "next": "Continue",
+    "back": "Back",
+    "need": {
+      "title": "What do you need?",
+      "options": {
+        "store": "An online store",
+        "bookings": "Bookings or enquiries",
+        "app": "A system or an app",
+        "wow": "A site that impresses",
+        "company": "A site for my company",
+        "auto": "Automate something",
+        "other": "Something else"
+      }
+    },
+    "stage": {
+      "title": "What do you have so far?",
+      "options": {
+        "idea": "The idea",
+        "design": "A finished design",
+        "site": "A site to redo",
+        "agency": "A client asking for it"
+      }
+    },
+    "details": {
+      "title": "Tell me a bit more",
+      "message": "What do you want to do?",
+      "messagePlaceholder": "I sell ceramics and I want people to buy on my site.",
+      "link": "Your current site, or one you like (optional)",
+      "linkPlaceholder": "www.example.com",
+      "when": "When do you need it? (optional)",
+      "whenOptions": {
+        "soon": "As soon as possible",
+        "months": "In a few months",
+        "unsure": "Not sure yet"
+      }
+    },
+    "person": {
+      "title": "Who do I reply to?",
+      "name": "Name",
+      "email": "Email",
+      "note": "It reaches me by email and I reply to that address.",
+      "submit": "Send my project",
+      "sending": "Sending…"
+    },
+    "summary": {
+      "title": "Your project",
+      "edit": "Change",
+      "need": "I need",
+      "stage": "I have",
+      "message": "The idea",
+      "link": "Link",
+      "when": "When",
+      "language": "Language",
+      "languageValue": "English"
+    },
+    "errors": {
+      "message": "Tell me in one sentence what you want to do.",
+      "name": "Enter your name.",
+      "email": "Check the email. It should look like ana@example.com.",
+      "failed": "It couldn't be sent. What you wrote is still here: try again or send it to",
+      "copy": "Copy my message",
+      "copied": "Message copied"
+    },
+    "done": {
+      "script": "Done,",
+      "title": "IT'S ON ITS WAY",
+      "text": "Thanks, {{name}}. I'll reply to {{email}}.",
+      "more": "Keep looking at the work"
+    }
+  },
+  "footer": {
+    "script": "Write to me at",
+    "sections": "Sections",
+    "social": "Social",
+    "note": "Designed and built by Franco Aguirre.",
+    "top": "Back to top",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "copy": "Copy email",
+    "copied": "Copied!"
+  },
+  "meta": {
+    "title": "Franco Aguirre | Full stack developer in Argentina",
+    "description": "Bring the idea, I'll build the site. Stores, bookings, systems and sites with motion, with 14 client sites online to look at.",
+    "ogTitle": "Bring the idea, I'll build the site",
+    "ogDescription": "Franco Aguirre, full stack developer since 2021."
+  },
+  "brands": {
+    "script": "I've worked",
+    "title": "WITH THESE BRANDS"
+  }
 }

@@ -1,3 +1,93 @@
+@import "./fonts/figtree.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { --nav: 4rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 1rem); -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { outline: 3px solid #2a5fc4; outline-offset: 3px; }
+  ::selection { background: #cfe3fa; color: #15171f; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1680px] px-5 md:px-10 xl:px-14; }
+  .section { @apply py-20 lg:py-28; }
+
+  /* Condensed capitals with a handwritten word resting on them. */
+  .display { @apply font-display uppercase leading-[1.06] tracking-[-0.005em]; }
+  .display-lg { font-size: clamp(min(3rem, 15vw), 6.6vw, 6.75rem); }
+  .display-md { font-size: clamp(2.3rem, 4.2vw, 4.25rem); }
+  .script {
+    @apply relative z-[1] block w-fit font-script normal-case leading-none tracking-normal text-blue;
+    font-size: .62em;
+    margin: 0 0 -.06em .14em;
+    transform: rotate(-4deg);
+    -webkit-text-stroke: .1em var(--under, #fbf8f4);
+    paint-order: stroke fill;
+  }
+
+  .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 bg-ink px-6 py-3 text-lg font-bold text-white transition-colors duration-200 ease-out hover:bg-blue disabled:opacity-60; }
+  .link { @apply inline-flex min-h-[2.75rem] items-center font-bold underline decoration-2 underline-offset-[.25em] transition-colors duration-200 hover:text-blue; }
+  .pill { @apply inline-flex w-fit items-center rounded-full border-[1.5px] border-ink bg-sky px-4 py-1.5 font-bold leading-tight; }
+
+  /* The main action, held by its handles like an object on a canvas. */
+  .held { @apply relative inline-flex border-[1.5px] border-blue p-1.5; }
+  .held > i { @apply absolute h-2.5 w-2.5 border-[1.5px] border-blue bg-paper; }
+
+  .window { @apply overflow-hidden rounded-lg border-[1.5px] border-ink bg-white; }
+  .window-bar { @apply flex min-h-[2.25rem] items-center gap-1.5 bg-ink px-3 text-sm font-semibold text-white; }
+
+  .field { @apply w-full border-[1.5px] border-ink bg-white px-4 py-3 text-lg text-ink placeholder:text-soft aria-[invalid=true]:border-[#b3132b]; }
+
+  /* GSAP moves these; at rest, CSS alone decides what the character wears. */
+  .character-prop { visibility: hidden; }
+  .character-prop[data-on] { visibility: visible; }
+  [data-hat] .character-crown { visibility: hidden; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@layer components {
+  /* One line on a desktop, two on a phone, always as wide as the page. */
+  .hero-title { font-size: calc((100vw - 2.5rem) / (var(--line) * .45)); }
+  .hero-title .script { font-size: max(2.4rem, .42em); margin-bottom: -.16em; }
+  @screen lg {
+    .hero-title { font-size: min(calc((min(100vw, 1680px) - 7rem) / (var(--all) * var(--glyph))), 28svh); }
+    .hero-title .script { font-size: .36em; }
+  }
+  .tool > :first-child { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .tool:hover > :first-child { transform: translateY(-6px) rotate(-3deg); }
+  /* Handwriting over the mid blue needs a deeper ink to read well. */
+  #proceso .script, #contacto .script, [data-case] .script { color: #1f47a6; }
+  .shot { transition: background-color .2s, transform .2s cubic-bezier(.16,1,.3,1); }
+  .shot:hover { transform: translateX(4px); }
+  .shot:active { transform: scale(.97); }
+  /* For handwriting with a tail (j, p) over the capitals. */
+  .script-clear .script { margin-bottom: .26em; }
+  .brand { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .brand > img { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .brand:hover { transform: translateY(-6px) rotate(-1.5deg); }
+  .brand:hover > img { transform: scale(1.1); }
+  /* The name fills the width: two rows on phones, one on wide screens. */
+  .footer-name { container-type: inline-size; @apply select-none whitespace-nowrap font-display uppercase; }
+  .footer-name > span { font-size: 35.4cqw; line-height: 1.02; height: 1.04em; }
+  .footer-name > span + span { font-size: 32.4cqw; }
+  @screen lg {
+    .footer-name > span, .footer-name > span + span { font-size: 16.4cqw; }
+    .footer-name > span + span { margin-left: .2em; }
+  }
+  .process-title { font-size: min(22vw, 11svh); }
+  @screen lg { .process-title { font-size: min(5.4vw, 9svh); } }
+  .folder svg > :nth-child(3) { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .folder:is(:hover, :focus-visible) svg > :nth-child(3) { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
+
+/* An answer takes its real height; closed, nothing inside can be reached. */
+.answer { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s cubic-bezier(.16,1,.3,1), visibility 0s .32s; }
+.answer.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
